@@ -17,14 +17,14 @@ os.makedirs("images", exist_ok=True)
 plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Segoe UI", "Arial"]
 
-# Muted engineering palette (consistent with Experiments 5 & 6)
-c_base = "#B85D43"     # Muted Terracotta (Baseline)
-c_opt = "#387864"      # Muted Sage Teal (Optimized)
-c_blue = "#2B5C8F"     # Deep Slate Blue
-c_purple = "#5B5F97"   # Muted Indigo
+# Professional blue, teal, and purple palette
+c_base = "#2563EB"     # Professional Blue (Baseline)
+c_opt = "#0F766E"      # Deep Teal (Optimized)
+c_blue = "#7C3AED"     # Professional Purple
+c_purple = "#0891B2"   # Cyan
 c_slate = "#64748B"    # Slate Gray
-c_dark = "#1E293B"     # Slate Dark
-c_gray = "#475569"     # Slate Mid
+c_dark = "#172554"     # Deep Navy
+c_gray = "#475569"     # Slate Gray
 
 # ============================================================================
 # Empirical Measurements (NVIDIA GeForce RTX 5060 Ti, 200 batches, 67 MB/batch)
@@ -79,7 +79,7 @@ opt_util_series, opt_mem_series = load_smi_csv("data/smi_optimized.csv")
 # ============================================================================
 # 1. Master 4-Panel Performance & Profiling Dashboard
 # ============================================================================
-fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(15.5, 10.5), facecolor="#FAFBFC")
+fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(15.5, 10.5), facecolor="#F1F5F9")
 
 modes = ["Baseline\n(Pageable + 1 Stream)", "Optimized\n(Pinned + 2 Streams)"]
 x = np.arange(len(modes))
@@ -94,7 +94,7 @@ for bar, tp, tot, pb in zip(b1, timed_throughput, timed_total_s, timed_per_batch
     ax1.text(bar.get_x() + bar.get_width() / 2, tp + 3,
              f"{tp:.1f} batches/s\n({tot:.3f}s | {pb:.2f} ms/batch)",
              ha="center", va="bottom", fontsize=9, fontweight="bold", color=c_dark,
-             bbox=dict(boxstyle="round,pad=0.25", fc="#F8FAFC", ec="#CBD5E1", lw=0.9))
+             bbox=dict(boxstyle="round,pad=0.25", fc="#EFF6FF", ec="#CBD5E1", lw=0.9))
 
 # Panel B: Profiled Window, Copy Time, Overlap, and >50 us Idle Gaps
 metrics = ["Profiled\nWindow", "Kernel\nBusy", "Copy\nBusy", "Copy/Kernel\nOverlap", "Idle Gaps\n(>50 us)"]
@@ -110,7 +110,7 @@ ax2.set_xticks(xm)
 ax2.set_xticklabels(metrics, fontsize=9, fontweight="bold")
 ax2.set_ylim(0, 255)
 style_axes(ax2)
-ax2.legend(frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=9)
+ax2.legend(frameon=True, facecolor="#F1F5F9", edgecolor="#CBD5E1", fontsize=9)
 for bar in r_b:
     h = bar.get_height()
     ax2.annotate(f"{h:.1f}", xy=(bar.get_x() + bar.get_width() / 2, h),
@@ -135,7 +135,7 @@ ax3.set_xticks(xu)
 ax3.set_xticklabels(util_cats, fontsize=9.5, fontweight="bold")
 ax3.set_ylim(0, 118)
 style_axes(ax3)
-ax3.legend(frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=9)
+ax3.legend(frameon=True, facecolor="#F1F5F9", edgecolor="#CBD5E1", fontsize=9)
 for bar in r_ub:
     h = bar.get_height()
     ax3.text(bar.get_x() + bar.get_width() / 2, h + 2.5, f"{h:.1f}%",
@@ -156,11 +156,11 @@ ax4.set_title("(D) Total Kernel & Copy Busy Time Composition", fontsize=11.5, fo
 ax4.set_ylabel("Cumulative Busy Time (ms)", fontsize=10, fontweight="bold", color=c_gray)
 ax4.set_ylim(0, 250)
 style_axes(ax4)
-ax4.legend(frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=8.5, loc="upper right")
+ax4.legend(frameon=True, facecolor="#F1F5F9", edgecolor="#CBD5E1", fontsize=8.5, loc="upper right")
 for i, (kb, cb) in enumerate(zip(kernel_busy_ms, copy_busy_ms)):
     ax4.text(i, kb + cb + 4, f"Kernel: {kb:.2f} ms\nCopy: {cb:.2f} ms",
              ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=c_dark,
-             bbox=dict(boxstyle="round,pad=0.22", fc="#F8FAFC", ec="#CBD5E1", lw=0.9))
+             bbox=dict(boxstyle="round,pad=0.22", fc="#EFF6FF", ec="#CBD5E1", lw=0.9))
 
 plt.suptitle("Experiment 7: Profiling and GPU Utilization — Baseline vs. Optimized (RTX 5060 Ti)",
              fontsize=14, fontweight="bold", color=c_dark, y=0.995)
@@ -172,7 +172,7 @@ plt.close()
 # ============================================================================
 # 2. Profiler Timeline Breakdown & Idle Gap Reduction
 # ============================================================================
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.2), facecolor="#FAFBFC")
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.2), facecolor="#F1F5F9")
 
 b_win = ax1.bar(xm - w / 2, base_vals, w, label="Baseline (trace_baseline.json)", color=c_base, edgecolor=c_dark, linewidth=1.1)
 b_opt = ax1.bar(xm + w / 2, opt_vals, w, label="Optimized (trace_optimized.json)", color=c_opt, edgecolor=c_dark, linewidth=1.1)
@@ -182,7 +182,7 @@ ax1.set_xticks(xm)
 ax1.set_xticklabels(metrics, fontsize=9.2, fontweight="bold")
 ax1.set_ylim(0, 255)
 style_axes(ax1)
-ax1.legend(frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=9.5)
+ax1.legend(frameon=True, facecolor="#F1F5F9", edgecolor="#CBD5E1", fontsize=9.5)
 for bar in b_win:
     h = bar.get_height()
     ax1.annotate(f"{h:.2f}", xy=(bar.get_x() + bar.get_width() / 2, h),
@@ -204,7 +204,7 @@ for bar, tot, pb, tp in zip(bars_t, timed_total_s, timed_per_batch_ms, timed_thr
     ax2.text(bar.get_x() + bar.get_width() / 2, tot + 0.12,
              f"{tot:.3f} s\n({pb:.2f} ms/batch | {tp:.1f} b/s)",
              ha="center", va="bottom", fontsize=9.5, fontweight="bold", color=c_dark,
-             bbox=dict(boxstyle="round,pad=0.25", fc="#F8FAFC", ec="#CBD5E1", lw=0.9))
+             bbox=dict(boxstyle="round,pad=0.25", fc="#EFF6FF", ec="#CBD5E1", lw=0.9))
 
 plt.suptitle("CUDA Stream Overlapping & Pinned Memory Impact on GPU Utilization",
              fontsize=13.5, fontweight="bold", color=c_dark, y=1.01)
@@ -216,7 +216,7 @@ plt.close()
 # ============================================================================
 # 3. Kernel Classification & Host-Device Transfer Analysis
 # ============================================================================
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.0), facecolor="#FAFBFC")
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.0), facecolor="#F1F5F9")
 
 # Left: Pageable vs Pinned Copy Times
 copy_cats = ["Memcpy HtoD\n(10 Profiled Calls)", "Memcpy DtoH\n(10 Profiled Calls)", "Total Copy\nBusy Time"]
@@ -231,7 +231,7 @@ ax1.set_xticks(xc)
 ax1.set_xticklabels(copy_cats, fontsize=9.5, fontweight="bold")
 ax1.set_ylim(0, 138)
 style_axes(ax1)
-ax1.legend(frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=9.5)
+ax1.legend(frameon=True, facecolor="#F1F5F9", edgecolor="#CBD5E1", fontsize=9.5)
 for bar in r_cb:
     h = bar.get_height()
     ax1.annotate(f"{h:.2f}", xy=(bar.get_x() + bar.get_width() / 2, h),
@@ -256,7 +256,7 @@ ax2.set_xticks(xk)
 ax2.set_xticklabels(k_cats, fontsize=9, fontweight="bold")
 ax2.set_ylim(0, 76)
 style_axes(ax2)
-ax2.legend(frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=9.5)
+ax2.legend(frameon=True, facecolor="#F1F5F9", edgecolor="#CBD5E1", fontsize=9.5)
 for bar in r_kb:
     h = bar.get_height()
     ax2.annotate(f"{h:.2f}", xy=(bar.get_x() + bar.get_width() / 2, h),
@@ -278,7 +278,7 @@ plt.close()
 # ============================================================================
 # 4. nvidia-smi Sampling Profile (Raw CSV Time Series)
 # ============================================================================
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.5, 4.9), facecolor="#FAFBFC")
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.5, 4.9), facecolor="#F1F5F9")
 
 t_base = np.arange(len(base_util_series)) * 0.1
 t_opt = np.arange(len(opt_util_series)) * 0.1
@@ -290,7 +290,7 @@ ax1.set_xlabel("Sampling Time (s) — Includes Idle/Startup Margins", fontsize=1
 ax1.set_ylabel("GPU Core Utilization (%)", fontsize=10.5, fontweight="bold", color=c_gray)
 ax1.set_ylim(-3, 112)
 style_axes(ax1)
-ax1.legend(frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=9)
+ax1.legend(frameon=True, facecolor="#F1F5F9", edgecolor="#CBD5E1", fontsize=9)
 
 ax2.plot(t_base, base_mem_series, color=c_base, lw=1.6, label=f"Baseline (peak {base_mem_series.max()} MiB)")
 ax2.plot(t_opt, opt_mem_series, color=c_opt, lw=1.8, label=f"Optimized (peak {opt_mem_series.max()} MiB)")
@@ -298,7 +298,7 @@ ax2.set_title("nvidia-smi GPU Memory Usage Trace (MiB)", fontsize=12, fontweight
 ax2.set_xlabel("Sampling Time (s) — Includes Idle/Startup Margins", fontsize=10, fontweight="bold", color=c_gray)
 ax2.set_ylabel("VRAM Used (MiB)", fontsize=10.5, fontweight="bold", color=c_gray)
 style_axes(ax2)
-ax2.legend(frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=9)
+ax2.legend(frameon=True, facecolor="#F1F5F9", edgecolor="#CBD5E1", fontsize=9)
 
 plt.suptitle("Board-Level nvidia-smi Telemetry (Baseline vs. Double-Buffered Optimized Run)",
              fontsize=13.5, fontweight="bold", color=c_dark, y=1.01)
