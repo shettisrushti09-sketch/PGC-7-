@@ -266,37 +266,13 @@ A higher arithmetic intensity generally indicates a more compute-intensive workl
 - Double buffering helps prevent a buffer from being overwritten while it is still being used.
 - Profiling helps identify performance bottlenecks and understand GPU execution behavior.
 
-## 11. Viva Questions
 
-**1. Define GPU utilization. Why can `nvidia-smi` show 100% even when the GPU is not fully efficient?**
 
-GPU utilization indicates the percentage of time the GPU is actively executing work during the sampling interval. It does not necessarily indicate that all GPU processing units are being used efficiently.
-
-**2. Why is pinned memory faster than pageable memory?**
-
-Pinned memory is page-locked and can be accessed directly by the GPU DMA engine. This avoids the extra staging-buffer copy required for pageable memory and supports asynchronous transfers.
-
-**3. Why does overlapping copy and computation need two streams and two device buffers?**
-
-Separate streams allow data transfers and computation to be scheduled independently. Two device buffers allow one batch to be processed while another batch is being transferred.
-
-**4. Define arithmetic intensity and ridge point. Is GEMM always compute-bound?**
-
-Arithmetic intensity is the number of floating-point operations performed per byte of memory transferred. The ridge point is the ratio of peak compute performance to peak memory bandwidth. GEMM is often compute-bound for sufficiently large matrices, but small matrices may behave differently.
-
-**5. Why might the speedup be less than the theoretical limit?**
-
-Possible reasons include hardware limitations, memory bandwidth, synchronization overhead, transfer latency, and insufficient computation to hide data-transfer time.
-
-**6. Why must the checksum of both versions match?**
-
-The checksum verifies that the baseline and optimized implementations produce equivalent results. Performance improvements are only valid if correctness is maintained.
-
-## 12. Conclusion
+## . Conclusion
 
 The experiment demonstrates how GPU profiling can identify performance bottlenecks caused by sequential memory transfers and computation. By using pinned host memory, two CUDA streams, and double buffering, data transfers can overlap with GPU computation. This approach can improve GPU utilization, reduce execution time, and make GPU workloads more efficient while maintaining computational correctness.
 
-## 13. References
+## . References
 
 - KLE Technological University – Experiment 7: Profiling and GPU Utilization Lab Manual.
 - [PyTorch Documentation](https://pytorch.org/docs/stable/index.html)
